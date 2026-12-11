@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Academic Analytics | Full Demo</title>
+<style>
+:root{--navy:#15234b;--blue:#3267e9;--light:#eef4ff;--bg:#f5f7fb;--card:#fff;--ink:#182238;--muted:#68758d;--line:#e5eaf2;--green:#11966a;--amber:#d98719;--red:#dc4c5c;--purple:#7c5ce0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,sans-serif}button,select,input,textarea{font:inherit}
+.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}aside{background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;gap:24px}.logo{font-weight:800;font-size:19px;line-height:1.3}.logo span{color:#9eb7ff}.logo small{display:block;font-size:10px;color:#aab7d8;letter-spacing:1.5px;margin-top:7px}.nav{display:grid;gap:6px}.nav a{color:#c6d1e9;text-decoration:none;padding:12px;border-radius:10px;font-size:14px}.nav a.active,.nav a:hover{background:#2a3c70;color:white}.sidebox{margin-top:auto;padding:14px;border:1px solid #3d4b76;border-radius:12px;font-size:12px;line-height:1.6;color:#cbd5e1}
+main{padding:28px;max-width:1600px;width:100%;margin:auto}.header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.header h1{font-size:27px;margin:0}.header p{margin:7px 0 0;color:var(--muted);font-size:14px}.tag{background:#e0f2fe;color:#075985;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:700}
+.filters,.panel,.metric{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 10px #17255405}.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}.field{display:grid;gap:6px;min-width:140px;flex:1}.field label{font-size:12px;color:var(--muted);font-weight:650}select,input{border:1px solid #d9e1ee;border-radius:9px;padding:10px;background:white;color:var(--ink);font-size:13px}button{border:0;background:var(--blue);color:white;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:700;cursor:pointer}button.alt{background:#eff4ff;color:#244fc0;border:1px solid #cddcff}button.green{background:#0f9369}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:28px;font-weight:800;margin:9px 0 5px}.metric .sub{font-size:12px;color:var(--green)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-bottom:15px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 6px}.panel .desc{font-size:12px;color:var(--muted);margin:0 0 17px}
+.chart{height:235px;display:flex;align-items:end;gap:13px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.bar{width:min(42px,75%);border-radius:7px 7px 0 0;background:linear-gradient(#7eabff,#3267e9);position:relative;min-height:2px}.bar span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:11px;color:#475569}.barlabel{font-size:10px;color:var(--muted);text-align:center;max-width:75px}
+.compare{display:grid;gap:16px}.compare-row{display:grid;grid-template-columns:90px 1fr 42px;gap:9px;align-items:center;font-size:12px}.track{height:11px;background:#edf1f8;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--blue)}.fill.old{background:#aab6cc}.delta{background:#dcfce7;color:#166534;padding:13px;border-radius:12px;margin-top:14px;font-size:13px;line-height:1.6}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);background:#f8fafc}td .grade{font-weight:800;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:6px}.status{font-size:11px;padding:5px 8px;border-radius:20px;background:#e0f2fe;color:#075985}.status.warn{background:#fff7ed;color:#9a3412}
+.goal-list,.plan-list{display:grid;gap:12px}.goal{border:1px solid var(--line);border-radius:12px;padding:14px}.goaltop{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}.goal p{font-size:12px;color:var(--muted);margin:7px 0 10px}.progress{height:8px;background:#edf1f8;border-radius:20px;overflow:hidden}.progress div{height:100%;background:var(--purple);border-radius:20px}.goalfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}
+.plan{display:flex;gap:12px;align-items:flex-start}.num{width:30px;height:30px;border-radius:9px;background:#e8efff;color:#2858ce;display:grid;place-items:center;font-weight:800;flex-shrink:0}.plan h3{font-size:13px;margin:0 0 5px}.plan p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.tip{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;font-size:13px;line-height:1.6;color:#166534;margin-top:14px}.upload{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.upload input{max-width:330px}.small{font-size:11px;color:var(--muted);margin-top:10px}.footer{text-align:center;color:var(--muted);font-size:11px;margin:22px 0}
+@media(max-width:1000px){.app{grid-template-columns:1fr}aside{padding:16px;gap:12px}.nav{display:flex;flex-wrap:wrap}.sidebox{display:none}main{padding:17px}.metrics{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:520px){.header{align-items:flex-start;flex-direction:column}.metrics{gap:9px}.metric{padding:13px}.metric .value{font-size:22px}.filters .field{min-width:100%}.compare-row{grid-template-columns:75px 1fr 35px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="logo">Student Academic<br><span>Analytics</span><small>DATA-DRIVEN LEARNING</small></div>
+<nav class="nav">
+<a class="active" href="#overview">▦ ภาพรวม</a><a href="#comparison">↗ เปรียบเทียบเทอม</a><a href="#courses">▤ ผลรายวิชา</a><a href="#goals">◎ วิชาที่ตั้งเป้า</a><a href="#planning">⌁ แผนเทอมหน้า</a><a href="#import">⇧ นำเข้าข้อมูล</a>
+</nav>
+<div class="sidebox"><b>Teradata Analytics Concept</b><br>ต้นแบบระบบวิเคราะห์ข้อมูลผลการเรียน ออกแบบให้รองรับ Data Warehouse และการประมวลผล SQL เมื่อเชื่อม Backend จริง</div>
+</aside>
+<main>
+<header class="header" id="overview"><div><h1>Academic Performance Dashboard</h1><p>ติดตามผลการเรียน • เปรียบเทียบพัฒนาการ • วางแผนเทอมถัดไป</p></div><span class="tag">● ข้อมูลตัวอย่าง Demo</span></header>
+<section class="filters">
+<div class="field"><label>ภาคเรียน</label><select id="semester"><option value="all">ทุกภาคเรียน</option><option>2/2569</option><option>1/2569</option><option>2/2568</option></select></div>
+<div class="field"><label>รายวิชา</label><select id="course"><option value="all">ทุกวิชา</option></select></div>
+<div class="field"><label>กลุ่มคะแนน</label><select id="range"><option value="all">ทุกคะแนน</option><option value="high">80 ขึ้นไป</option><option value="mid">60–79</option><option value="low">ต่ำกว่า 60</option></select></div>
+<button id="apply">ปรับการวิเคราะห์</button><button class="alt" id="reset">ล้างตัวกรอง</button>
+</section>
+<section class="metrics">
+<div class="metric"><div class="label">คะแนนเฉลี่ยเทอมล่าสุด</div><div class="value" id="avg">—</div><div class="sub">คะแนนเต็ม 100</div></div>
+<div class="metric"><div class="label">GPA เทอมล่าสุด</div><div class="value" id="gpa">—</div><div class="sub">ประมาณการจากเกรดตัวอย่าง</div></div>
+<div class="metric"><div class="label">พัฒนาการจากเทอมก่อน</div><div class="value" id="change">—</div><div class="sub" id="changeNote">เทียบคะแนนเฉลี่ย</div></div>
+<div class="metric"><div class="label">วิชาที่ควรเน้น</div><div class="value" id="weak">—</div><div class="sub" style="color:#d98719">ตามเป้าหมายที่กำหนด</div></div>
+</section>
+<section class="grid2" id="comparison">
+<div class="panel"><h2>คะแนนเฉลี่ยรายวิชา</h2><p class="desc">คะแนนเฉลี่ยในชุดข้อมูลที่เลือก</p><div class="chart" id="bars"></div></div>
+<div class="panel"><h2>เทอมนี้ดีขึ้นกว่าเทอมก่อนเท่าไหร่?</h2><p class="desc">เปรียบเทียบคะแนนเฉลี่ย 2 ภาคเรียนล่าสุด</p><div class="compare" id="compare"></div><div class="delta" id="delta">—</div></div>
+</section>
+<section class="panel" id="courses" style="margin-bottom:15px"><h2>ผลการเรียนรายวิชา</h2><p class="desc">คะแนน เกรด และสถานะของแต่ละวิชา</p><div style="overflow:auto"><table><thead><tr><th>รายวิชา</th><th>ภาคเรียน</th><th>คะแนน</th><th>เกรด</th><th>เป้าหมาย</th><th>คำแนะนำ</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="grid2">
+<div class="panel" id="goals"><h2>วิชาที่ตั้งเป้าหมาย (Target Courses)</h2><p class="desc">ติดตามความก้าวหน้าและคะแนนเป้าหมายรายวิชา</p><div class="goal-list" id="goalList"></div><div class="tip" id="goalTip">—</div></div>
+<div class="panel" id="planning"><h2>แผนพัฒนาการเรียนเทอมหน้า</h2><p class="desc">แนวทางตัวอย่างที่สร้างจากผลการเรียนใน Demo</p><div class="plan-list">
+<div class="plan"><div class="num">1</div><div><h3>เน้นวิชาที่คะแนนต่ำกว่าเป้าหมาย</h3><p>จัดเวลาอ่าน Network Fundamentals และ Data Analytics อย่างน้อย 3 ชั่วโมงต่อสัปดาห์ต่อวิชา</p></div></div>
+<div class="plan"><div class="num">2</div><div><h3>วางแผนอ่านหนังสือเป็นรอบ</h3><p>ทบทวนบทเรียนหลังเรียน 24 ชั่วโมง และสรุปเนื้อหาทุกสัปดาห์ ลดการอ่านอัดก่อนสอบ</p></div></div>
+<div class="plan"><div class="num">3</div><div><h3>ฝึกทำโจทย์และโปรเจกต์</h3><p>ทำแบบฝึกหัด/โจทย์เก่า 1 ชุดต่อสัปดาห์ พร้อมจดหัวข้อที่ผิดเพื่อกลับมาทบทวน</p></div></div>
+<div class="plan"><div class="num">4</div><div><h3>ติดตามผลทุก 4 สัปดาห์</h3><p>บันทึกคะแนน Quiz และงาน ส่งเข้า Dashboard แล้วปรับแผนตามความก้าวหน้าจริง</p></div></div>
+<div class="plan"><div class="num">5</div><div><h3>ตั้งเป้าหมายเทอมหน้า</h3><p>คะแนนเฉลี่ย ≥ 82/100, GPA เป้าหมาย ≥ 3.25 และไม่มีรายวิชาต่ำกว่า 65 คะแนน</p></div></div>
+</div></div>
+</section>
+<section class="panel" id="import"><h2>นำเข้าข้อมูล CSV</h2><p class="desc">ใช้ข้อมูลตัวอย่างที่มีให้ หรืออัปโหลดข้อมูลของคุณเองเพื่อเปลี่ยน Dashboard</p><div class="upload"><input type="file" id="file" accept=".csv,text/csv"><button id="uploadBtn">นำเข้า CSV</button><button class="alt" id="sample">คืนค่าข้อมูลตัวอย่าง</button><button class="alt" id="download">ดาวน์โหลด CSV ตัวอย่าง</button></div><p id="msg" class="small">รูปแบบ CSV: course,semester,score,target (target เป็นคะแนนเป้าหมายรายวิชา) · ข้อมูล Demo สมมติ</p></section>
+<div class="footer">Student Academic Analytics · Platform Product Pitch Prototype · Teradata proposed as data warehouse & analytics engine</div>
+</main>
+</div>
+<script>
+const sample=[
+{course:"Database Systems",semester:"2/2569",score:88,target:85},
+{course:"Web Application",semester:"2/2569",score:84,target:85},
+{course:"Data Analytics",semester:"2/2569",score:78,target:82},
+{course:"Network Fundamentals",semester:"2/2569",score:66,target:75},
+{course:"Software Engineering",semester:"2/2569",score:82,target:80},
+{course:"Information Systems",semester:"2/2569",score:90,target:85},
+{course:"Database Systems",semester:"1/2569",score:82,target:85},
+{course:"Web Application",semester:"1/2569",score:78,target:85},
+{course:"Data Analytics",semester:"1/2569",score:70,target:82},
+{course:"Network Fundamentals",semester:"1/2569",score:58,target:75},
+{course:"Software Engineering",semester:"1/2569",score:75,target:80},
+{course:"Information Systems",semester:"1/2569",score:85,target:85},
+{course:"Database Systems",semester:"2/2568",score:79,target:85},
+{course:"Web Application",semester:"2/2568",score:73,target:85},
+{course:"Data Analytics",semester:"2/2568",score:68,target:82},
+{course:"Network Fundamentals",semester:"2/2568",score:55,target:75},
+{course:"Software Engineering",semester:"2/2568",score:71,target:80},
+{course:"Information Systems",semester:"2/2568",score:81,target:85}
+];
+let data=[...sample];
+const $=id=>document.getElementById(id);
+function grade(s){return s>=80?"A":s>=75?"B+":s>=70?"B":s>=65?"C+":s>=60?"C":s>=55?"D+":s>=50?"D":"F"}
+function avg(arr){return arr.length?arr.reduce((s,x)=>s+x.score,0)/arr.length:0}
+function termData(term){return data.filter(x=>x.semester===term)}
+function filtered(){let d=data.filter(x=>($("semester").value==="all"||x.semester===$("semester").value)&&($("course").value==="all"||x.course===$("course").value));let r=$("range").value;return d.filter(x=>r==="all"||(r==="high"&&x.score>=80)||(r==="mid"&&x.score>=60&&x.score<80)||(r==="low"&&x.score<60))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const d=filtered(), terms=[...new Set(data.map(x=>x.semester))].sort((a,b)=>{let [am,ay]=a.split("/").map(Number),[bm,by]=b.split("/").map(Number);return by-ay||bm-am}),latest=terms[0],previous=terms[1],la=avg(termData(latest)),pa=avg(termData(previous)),diff=la-pa;
+ $("avg").textContent=d.length?avg(d).toFixed(1):"—";$("gpa").textContent=d.length?(avg(d)/25).toFixed(2):"—";
+ $("change").textContent=(diff>=0?"+":"")+diff.toFixed(1);$("change").style.color=diff>=0?"#11966a":"#dc4c5c";$("changeNote").textContent=`${latest} เทียบ ${previous} (คะแนนเฉลี่ย)`;$("weak").textContent=data.filter(x=>x.semester===latest&&x.score<x.target).length;
+ let by={};d.forEach(x=>{by[x.course]=by[x.course]||[];by[x.course].push(x.score)});let ent=Object.entries(by).map(([course,s])=>({course,score:s.reduce((a,b)=>a+b,0)/s.length}));
+ $("bars").innerHTML=ent.map(x=>`<div class="barcol"><div class="bar" style="height:${x.score}%"><span>${x.score.toFixed(0)}</span></div><div class="barlabel">${safe(x.course)}</div></div>`).join("")||"<p>ไม่มีข้อมูล</p>";
+ $("compare").innerHTML=`<div class="compare-row"><span>${safe(latest)}</span><div class="track"><div class="fill" style="width:${la}%"></div></div><b>${la.toFixed(1)}</b></div><div class="compare-row"><span>${safe(previous)}</span><div class="track"><div class="fill old" style="width:${pa}%"></div></div><b>${pa.toFixed(1)}</b></div>`;
+ $("delta").innerHTML=diff>=0?`คะแนนเฉลี่ยเทอม <b>${safe(latest)}</b> สูงกว่าเทอม <b>${safe(previous)}</b> <b>${diff.toFixed(1)} คะแนน</b> (${(diff/pa*100).toFixed(1)}%)<br>แนวโน้มดีขึ้น แต่ควรเร่งพัฒนาวิชาที่คะแนนยังต่ำกว่าเป้าหมาย`:`คะแนนเฉลี่ยลดลง <b>${Math.abs(diff).toFixed(1)} คะแนน</b> จากเทอมก่อน ควรวางแผนทบทวนวิชาเป้าหมาย`;
+ $("rows").innerHTML=d.map(x=>`<tr><td><b>${safe(x.course)}</b></td><td>${safe(x.semester)}</td><td>${x.score}</td><td><span class="grade">${grade(x.score)}</span></td><td>${x.target}</td><td><span class="status ${x.score<x.target?"warn":""}">${x.score<x.target?"ควรพัฒนา":"ถึงเป้าหมาย"}</span></td></tr>`).join("")||"<tr><td colspan='6'>ไม่พบข้อมูล</td></tr>";
+ let goals=termData(latest).sort((a,b)=>(a.score-a.target)-(b.score-b.target));
+ $("goalList").innerHTML=goals.map(x=>`<div class="goal"><div class="goaltop"><span>${safe(x.course)}</span><span>${x.score}/${x.target}</span></div><p>เป้าหมาย ${x.target} คะแนน · ${x.score>=x.target?"บรรลุเป้าหมายแล้ว":`ต้องเพิ่มอีก ${x.target-x.score} คะแนน`}</p><div class="progress"><div style="width:${Math.min(100,x.score/x.target*100)}%"></div></div><div class="goalfoot"><span>ความก้าวหน้า</span><span>${Math.min(100,x.score/x.target*100).toFixed(0)}%</span></div></div>`).join("");
+ let missed=goals.filter(x=>x.score<x.target);$("goalTip").textContent=missed.length?`แนะนำให้เริ่มจาก ${missed[0].course} ซึ่งยังขาด ${missed[0].target-missed[0].score} คะแนนจากเป้าหมาย และ ${missed.length} วิชายังต้องพัฒนา`:"ทุกวิชาบรรลุเป้าหมายแล้ว รักษาระดับและตั้งเป้าหมายใหม่ได้เลย";
+}
+function fillCourses(){let c=[...new Set(data.map(x=>x.course))];$("course").innerHTML='<option value="all">ทุกวิชา</option>'+c.map(x=>`<option>${safe(x)}</option>`).join("")}
+$("apply").onclick=render;$("reset").onclick=()=>{$("semester").value="all";$("course").value="all";$("range").value="all";render()};
+$("sample").onclick=()=>{data=[...sample];fillCourses();render();$("msg").textContent="คืนค่าข้อมูลตัวอย่าง Demo แล้ว"};
+$("download").onclick=()=>{let csv="course,semester,score,target\n"+sample.map(x=>`${x.course},${x.semester},${x.score},${x.target}`).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="student_academic_sample.csv";a.click();URL.revokeObjectURL(a.href)};
+$("uploadBtn").onclick=()=>{let f=$("file").files[0];if(!f){$("msg").textContent="เลือกไฟล์ CSV ก่อน";return}let r=new FileReader();r.onload=()=>{try{let lines=String(r.result).trim().split(/\r?\n/),h=lines.shift().split(",").map(x=>x.trim().toLowerCase()),ci=h.indexOf("course"),si=h.indexOf("semester"),sc=h.indexOf("score"),ti=h.indexOf("target");if(ci<0||si<0||sc<0)throw Error("ต้องมี course, semester, score");let out=lines.map(l=>{let p=l.split(",");return{course:p[ci].trim(),semester:p[si].trim(),score:Number(p[sc]),target:ti>=0?Number(p[ti]):80}}).filter(x=>x.course&&x.semester&&Number.isFinite(x.score)&&x.score>=0&&x.score<=100&&Number.isFinite(x.target));if(!out.length)throw Error("ไม่พบข้อมูลที่ถูกต้อง");data=out;fillCourses();$("semester").value="all";$("course").value="all";$("range").value="all";render();$("msg").textContent=`นำเข้าข้อมูล ${data.length} รายการสำเร็จ (Demo ประมวลผลใน Browser)`}catch(e){$("msg").textContent="นำเข้าไม่สำเร็จ: "+e.message}};r.readAsText(f)};
+fillCourses();render();
+</script>
+</body>
+</html>
